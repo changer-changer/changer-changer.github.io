@@ -61,12 +61,14 @@
   <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=2">
   <link rel="stylesheet" href="{{ '/assets/css/instrument.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/depth.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
   {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
   {% endfor %}
   <noscript><style>.site-loader,.page-transition,.cursor-orbit{display:none!important}html.anim [data-reveal]{opacity:1!important}</style></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%231b1d1b'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='34' font-family='monospace' fill='%23f0f0e9'%3EC/C%3C/text%3E%3C/svg%3E">
 </head>
 <body class="site-shell page-kind-{{ page.layout | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <canvas id="inkwash" aria-hidden="true"></canvas>
   <a class="skip-link" href="#content">跳到正文</a>
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
   <div class="inst-frame" aria-hidden="true">
@@ -87,14 +89,14 @@
         <span class="site-name">崔之行<span class="site-name-sub">CHANGER—CHANGER</span></span>
       </a>
       <div class="nav-links">
-        <a {% if page.url == "/" %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">首页</a>
-        <a {% if page.url contains "/worldview/" or page.url contains "/theory/" %}aria-current="page"{% endif %} href="{{ '/worldview/' | relative_url }}">世界观</a>
-        <a {% if page.url contains "/research/" %}aria-current="page"{% endif %} href="{{ '/research/' | relative_url }}">研究</a>
-        <a {% if page.url contains "/notes/" %}aria-current="page"{% endif %} href="{{ '/notes/' | relative_url }}">随笔</a>
-        <a {% if page.url contains "/sparks/" %}aria-current="page"{% endif %} href="{{ '/sparks/' | relative_url }}">火花</a>
-        <a {% if page.url contains "/archive/" or page.url contains "/categories/" or page.url contains "/tags/" %}aria-current="page"{% endif %} href="{{ '/archive/' | relative_url }}">归档</a>
-        <a {% if page.url contains "/about/" %}aria-current="page"{% endif %} href="{{ '/about/' | relative_url }}">关于</a>
-        <a {% if page.url contains "/resume/" %}aria-current="page"{% endif %} href="{{ '/resume/' | relative_url }}">履历</a>
+        <a data-i="00" {% if page.url == "/" %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">首页</a>
+        <a data-i="01" {% if page.url contains "/worldview/" or page.url contains "/theory/" %}aria-current="page"{% endif %} href="{{ '/worldview/' | relative_url }}">世界观</a>
+        <a data-i="02" {% if page.url contains "/research/" %}aria-current="page"{% endif %} href="{{ '/research/' | relative_url }}">研究</a>
+        <a data-i="03" {% if page.url contains "/notes/" %}aria-current="page"{% endif %} href="{{ '/notes/' | relative_url }}">随笔</a>
+        <a data-i="04" {% if page.url contains "/sparks/" %}aria-current="page"{% endif %} href="{{ '/sparks/' | relative_url }}">火花</a>
+        <a data-i="05" {% if page.url contains "/archive/" or page.url contains "/categories/" or page.url contains "/tags/" %}aria-current="page"{% endif %} href="{{ '/archive/' | relative_url }}">归档</a>
+        <a data-i="06" {% if page.url contains "/about/" %}aria-current="page"{% endif %} href="{{ '/about/' | relative_url }}">关于</a>
+        <a data-i="07" {% if page.url contains "/resume/" %}aria-current="page"{% endif %} href="{{ '/resume/' | relative_url }}">履历</a>
       </div>
       <div class="nav-actions">
         <button class="icon-button search-open search-button" type="button" aria-label="打开快捷搜索" title="搜索">
@@ -216,5 +218,6 @@
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/instrument.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/depth.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/inkwash.js' | relative_url }}"></script>
 </body>
 </html>
