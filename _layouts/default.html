@@ -60,6 +60,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/monochrome.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=2">
   <link rel="stylesheet" href="{{ '/assets/css/instrument.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/depth.css' | relative_url }}">
   {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
   {% endfor %}
   <noscript><style>.site-loader,.page-transition,.cursor-orbit{display:none!important}html.anim [data-reveal]{opacity:1!important}</style></noscript>
@@ -214,5 +215,6 @@
   {% if page.layout == 'resume' %}<script defer src="{{ '/assets/js/resume.js' | relative_url }}"></script>{% endif %}
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/instrument.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/depth.js' | relative_url }}"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+/* ============================================================
+   三维视差：列表与卡片随指针倾斜，子元素分层景深
+   ============================================================ */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.19, 1, .22, 1), background-color .3s, border-color .3s;
+  will-change: transform;
+}
+.tilt .journal-title, .tilt .archive-link, .tilt strong, .tilt .journal-date, .tilt time {
+  transform: translateZ(16px);
+  transition: transform .55s cubic-bezier(.19, 1, .22, 1);
+}
+.tilt .journal-arrow, .tilt .journal-cat { transform: translateZ(28px); }
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transform: none !important; }
+  .tilt * { transform: none !important; }
+}
