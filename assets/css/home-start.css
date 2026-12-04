@@ -67,9 +67,6 @@
   .journal-explore a { min-height: 10.5rem; }
 }
 
-/* 离开首屏后导航变成深色底，左上角的名字要跟着变亮（原来仍是深色，等于看不见） */
-.page-kind-home:not(.hero-bright) .home-wordmark { color: #f0f1eb; }
-.page-kind-home:not(.hero-bright) .home-wordmark small { color: #a9b0a6; }
 
 /* 第二屏：文字后面加一层更实的暗底，和粒子拉开距离 */
 #thinking .story-copy::before { content: ""; position: absolute; z-index: -1; inset: -3rem -6rem; pointer-events: none; background: radial-gradient(ellipse at 40% 50%, rgba(11,13,11,.96), rgba(11,13,11,.88) 46%, transparent 76%); }

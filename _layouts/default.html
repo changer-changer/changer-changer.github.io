@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -8,7 +10,7 @@
   <title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ meta_description }}">
   <meta name="author" content="{{ site.author | default: site.title }}">
-  <meta name="theme-color" content="#111311">
+  <meta name="theme-color" content="#0b0d0b">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:title" content="{{ meta_title }}{% if page.title %} - {{ site.title }}{% endif %}">
@@ -18,6 +20,27 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ meta_title }}">
   <meta name="twitter:description" content="{{ meta_description }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.author | escape }}",
+    "url": "{{ site.url }}",
+    "sameAs": ["https://github.com/{{ site.github_username }}"]
+  }
+  </script>
+  {% if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ page.title | escape }}",
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "author": { "@type": "Person", "name": "{{ site.author | escape }}" },
+    "mainEntityOfPage": "{{ page.url | absolute_url }}"
+  }
+  </script>
+  {% endif %}
   <script>
     /* 首屏前执行：主题 + 动效标记，避免闪烁 */
     (function () {
@@ -36,11 +59,12 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/monochrome.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=2">
-  {% if page.layout == "front" %}<link rel="stylesheet" href="{{ '/assets/css/front.css' | relative_url }}?v=1">{% endif %}
+  {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
+  {% endfor %}
   <noscript><style>.site-loader,.page-transition,.cursor-orbit{display:none!important}html.anim [data-reveal]{opacity:1!important}</style></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%231b1d1b'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='34' font-family='monospace' fill='%23f0f0e9'%3EC/C%3C/text%3E%3C/svg%3E">
 </head>
-<body class="site-shell page-kind-{{ page.layout | default: 'default' }}">
+<body class="site-shell page-kind-{{ page.layout | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
   <a class="skip-link" href="#content">跳到正文</a>
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 
@@ -48,7 +72,7 @@
     <div class="nav-container">
       <a href="{{ '/' | relative_url }}" class="site-title" aria-label="{{ site.title }} 首页">
         <span class="site-mark">C/C</span>
-        <span class="site-name">CHANGER—CHANGER<span class="site-name-sub">/ FIELD NOTES</span></span>
+        <span class="site-name">崔之行<span class="site-name-sub">CHANGER—CHANGER</span></span>
       </a>
       <div class="nav-links">
         <a {% if page.url == "/" %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">首页</a>
@@ -73,7 +97,7 @@
   </nav>
 
   <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <div class="mobile-menu-index">INDEX / 00—06</div>
+    <div class="mobile-menu-index">INDEX / 00—07</div>
     <nav aria-label="移动端导航">
       <a href="{{ '/' | relative_url }}"><span>00</span>首页</a>
       <a href="{{ '/worldview/' | relative_url }}"><span>01</span>世界观</a>
@@ -96,7 +120,7 @@
       <div class="footer-manifesto">KEEP THINKING<br><em>IN PUBLIC</em></div>
       <div class="footer-grid">
         <div class="footer-identity">
-          <strong>CHANGER—CHANGER <span>© {{ site.time | date: "%Y" }}</span></strong>
+          <strong>崔之行 <span>CHANGER—CHANGER</span></strong>
           <p>技术、认知、行动与个人经验的长期记录。</p>
         </div>
         <div class="footer-col">
@@ -104,17 +128,24 @@
           <a href="{{ '/worldview/' | relative_url }}">世界观</a>
           <a href="{{ '/research/' | relative_url }}">研究</a>
           <a href="{{ '/notes/' | relative_url }}">随笔</a>
-          <a href="{{ '/archive/' | relative_url }}">归档</a>
+          <a href="{{ '/sparks/' | relative_url }}">火花</a>
+          <a href="{{ '/archive/' | relative_url }}">文章归档</a>
           <a href="{{ '/categories/' | relative_url }}">主题</a>
           <a href="{{ '/tags/' | relative_url }}">标签</a>
-          <a href="{{ '/sparks/' | relative_url }}">火花</a>
-          <a href="{{ '/about/' | relative_url }}">关于</a>
         </div>
         <div class="footer-col">
           <p>ELSEWHERE</p>
-          <a href="https://github.com/{{ site.github_username }}" rel="me">GitHub ↗</a>
+          <a href="{{ '/about/' | relative_url }}">关于</a>
+          <a href="{{ '/resume/' | relative_url }}">作品与履历</a>
           <a href="{{ '/search/' | relative_url }}">搜索</a>
+          <a href="https://github.com/{{ site.github_username }}" rel="me">GitHub ↗</a>
         </div>
+      </div>
+      <div class="footer-colophon">
+        <span>COLOPHON</span>
+        <span>排印 Instrument Serif · DM Mono · 思源宋体</span>
+        <span>构建 Jekyll · 托管 GitHub Pages</span>
+        <span>© {{ site.time | date: "%Y" }} 崔之行</span>
       </div>
     </div>
     <div class="footer-watermark" aria-hidden="true">C/C</div>
@@ -164,9 +195,11 @@
       });
     })();
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="{{ '/assets/vendor/gsap.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/vendor/ScrollTrigger.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/vendor/lenis.min.js' | relative_url }}"></script>
+  {% for js in page.extra_js %}<script defer src="{{ js | relative_url }}"></script>
+  {% endfor %}
   {% if page.layout == 'resume' %}<script defer src="{{ '/assets/js/resume.js' | relative_url }}"></script>{% endif %}
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
