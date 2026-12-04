@@ -1,0 +1,117 @@
+/* ============================================================
+   仪器层：定位角标 · 刻度尺与游标 · 坐标读数 · 点阵底 · 刻度线
+   全部为叠加层，不改动既有排版；窄屏与减动效下自动收敛。
+   ============================================================ */
+:root {
+  --inst-line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --inst-ink: color-mix(in srgb, var(--ink) 52%, transparent);
+  --inst-strong: var(--ink);
+}
+.page-kind-home {
+  --inst-line: rgba(240, 241, 235, .14);
+  --inst-ink: rgba(240, 241, 235, .52);
+  --inst-strong: #f0f1eb;
+}
+.page-kind-home.hero-bright {
+  --inst-line: rgba(23, 26, 23, .16);
+  --inst-ink: rgba(23, 26, 23, .58);
+  --inst-strong: #171a17;
+}
+
+/* ---------- 点阵底 ---------- */
+body {
+  background-image: radial-gradient(circle at 1px 1px, var(--inst-line) 1px, transparent 1.6px);
+  background-size: 32px 32px;
+}
+
+/* ---------- 视口定位框 + 四角标记 ---------- */
+.inst-frame {
+  position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+  z-index: 180; pointer-events: none;
+}
+.inst-frame::before {
+  content: ""; position: absolute; inset: 12px;
+  border: 1px solid var(--inst-line);
+}
+.inst-corner { position: absolute; width: 14px; height: 14px; }
+.inst-corner::before, .inst-corner::after {
+  content: ""; position: absolute; background: var(--inst-strong);
+}
+.inst-corner::before { top: 0; left: 0; width: 100%; height: 1px; }
+.inst-corner::after { top: 0; left: 0; width: 1px; height: 100%; }
+.inst-corner.tl { top: 12px; left: 12px; }
+.inst-corner.tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.inst-corner.bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.inst-corner.br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+/* ---------- 左侧刻度尺 + 游标 ---------- */
+.inst-ruler {
+  position: fixed; top: var(--nav-h); bottom: 0; left: 0; width: 22px;
+  z-index: 181; pointer-events: none; opacity: .6;
+  background:
+    repeating-linear-gradient(to bottom, var(--inst-ink) 0 1px, transparent 1px 40px) 0 0 / 11px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--inst-ink) 0 1px, transparent 1px 8px) 0 0 / 5px 100% no-repeat;
+}
+.inst-vernier {
+  position: absolute; top: 0; left: 0; width: 22px; height: 1px;
+  background: var(--inst-strong);
+  transform: translateY(var(--inst-scroll, 0px));
+}
+.inst-vernier::after {
+  content: attr(data-read);
+  position: absolute; left: 28px; top: -.45em;
+  font: 500 .56rem/1 var(--f-mono); letter-spacing: .16em;
+  color: var(--inst-strong); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 读数条 ---------- */
+.inst-readout {
+  position: fixed; left: 40px; bottom: 22px; z-index: 181; pointer-events: none;
+  display: flex; gap: 1.5rem;
+  padding: .5rem .8rem;
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--inst-line);
+  font: 500 .56rem/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--inst-ink); font-variant-numeric: tabular-nums;
+}
+.inst-readout b { color: var(--inst-strong); font-weight: 500; }
+.page-kind-home .inst-readout { display: none; }
+
+/* ---------- 导航底边刻度线 ---------- */
+.navbar.is-scrolled { border-bottom-color: transparent; }
+.navbar.is-scrolled::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 8px);
+}
+
+/* ---------- 正文小节：刻度分隔线 ---------- */
+.post-content h2::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 6px;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 8px);
+}
+
+/* ---------- 文章序号 ---------- */
+.post-serial {
+  display: flex; align-items: baseline; gap: .6rem;
+  margin-bottom: 1.4rem;
+  font: italic 400 clamp(2.6rem, 6vw, 4.6rem)/1 var(--f-serif-latin);
+  letter-spacing: -.02em;
+  color: transparent; -webkit-text-stroke: 1px var(--line);
+}
+.post-serial span, .post-serial small {
+  font: 500 .66rem/1 var(--f-mono); font-style: normal;
+  letter-spacing: .16em; color: var(--faint); -webkit-text-stroke: 0;
+}
+
+@media (max-width: 900px) {
+  .inst-ruler, .inst-readout { display: none; }
+  .inst-frame::before { inset: 8px; }
+  .inst-corner.tl { top: 8px; left: 8px; }
+  .inst-corner.tr { top: 8px; right: 8px; }
+  .inst-corner.bl { bottom: 8px; left: 8px; }
+  .inst-corner.br { bottom: 8px; right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inst-vernier { transform: none; }
+}

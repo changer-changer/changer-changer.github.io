@@ -59,6 +59,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/monochrome.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=2">
+  <link rel="stylesheet" href="{{ '/assets/css/instrument.css' | relative_url }}">
   {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
   {% endfor %}
   <noscript><style>.site-loader,.page-transition,.cursor-orbit{display:none!important}html.anim [data-reveal]{opacity:1!important}</style></noscript>
@@ -67,6 +68,16 @@
 <body class="site-shell page-kind-{{ page.layout | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
   <a class="skip-link" href="#content">跳到正文</a>
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <div class="inst-frame" aria-hidden="true">
+    <i class="inst-corner tl"></i><i class="inst-corner tr"></i><i class="inst-corner bl"></i><i class="inst-corner br"></i>
+  </div>
+  <div class="inst-ruler" aria-hidden="true"><i class="inst-vernier" data-read="000%"></i></div>
+  <div class="inst-readout" aria-hidden="true">
+    <span>X <b id="inst-x">0000</b></span>
+    <span>Y <b id="inst-y">0000</b></span>
+    <span>SCROLL <b id="inst-p">000</b>%</span>
+    <span id="inst-sec">§ —</span>
+  </div>
 
   <nav class="navbar">
     <div class="nav-container">
@@ -202,5 +213,6 @@
   {% endfor %}
   {% if page.layout == 'resume' %}<script defer src="{{ '/assets/js/resume.js' | relative_url }}"></script>{% endif %}
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/instrument.js' | relative_url }}"></script>
 </body>
 </html>

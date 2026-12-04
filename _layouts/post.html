@@ -16,6 +16,8 @@ layout: default
         <a href="{{ ax_url | relative_url }}#{{ ax_anchor }}">{{ ax_sub }}</a>
       </nav>
       {% endif %}
+      {% assign serial = 0 %}{% for p in site.posts %}{% if p.url == page.url %}{% assign serial = forloop.index %}{% endif %}{% endfor %}
+      <p class="post-serial" aria-hidden="true"><span>№</span>{{ serial }}<small>/ {{ site.posts | size }}</small></p>
       <h1 class="post-title" data-split>{{ page.title }}</h1>
       <div class="post-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
