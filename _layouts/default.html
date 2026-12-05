@@ -68,9 +68,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%231b1d1b'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='34' font-family='monospace' fill='%23f0f0e9'%3EC/C%3C/text%3E%3C/svg%3E">
 </head>
 <body class="site-shell page-kind-{{ page.layout | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
-  <canvas id="inkwash" aria-hidden="true"></canvas>
+  {% if page.layout == 'home' %}<canvas id="inkwash" aria-hidden="true"></canvas>{% endif %}
   <a class="skip-link" href="#content">跳到正文</a>
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  {% comment %}仪器层只属于首页；普通页面以阅读为先，不渲染这些装饰层{% endcomment %}
+  {% if page.layout == 'home' %}
   <div class="inst-frame" aria-hidden="true">
     <i class="inst-corner tl"></i><i class="inst-corner tr"></i><i class="inst-corner bl"></i><i class="inst-corner br"></i>
   </div>
@@ -81,6 +83,7 @@
     <span>SCROLL <b id="inst-p">000</b>%</span>
     <span id="inst-sec">§ —</span>
   </div>
+  {% endif %}
 
   <nav class="navbar">
     <div class="nav-container">
@@ -216,8 +219,10 @@
   {% endfor %}
   {% if page.layout == 'resume' %}<script defer src="{{ '/assets/js/resume.js' | relative_url }}"></script>{% endif %}
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  {% if page.layout == 'home' %}
   <script defer src="{{ '/assets/js/instrument.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/depth.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/inkwash.js' | relative_url }}"></script>
+  {% endif %}
 </body>
 </html>

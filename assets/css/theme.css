@@ -456,6 +456,56 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
 .page-kind-home { --inst-line: rgba(239, 234, 224, .12); --inst-ink: rgba(239, 234, 224, .46); --inst-strong: #EFEAE0; }
 .page-kind-home.hero-bright { --inst-line: rgba(23, 21, 15, .14); --inst-ink: rgba(23, 21, 15, .52); --inst-strong: #17150F; }
 
+/* ============================================================
+   阅读模式：普通页面去掉造势层，可读性与信息密度优先
+   首页（page-kind-home）保留完整视觉装置；其余页面只留内容。
+   ============================================================ */
+body:not(.page-kind-home) { background-image: none; }
+body:not(.page-kind-home) .article-starmap,
+body:not(.page-kind-home) .post-content h2::after { display: none; }
+
+/* 列表/归档页英雄区：标题收小，顶部留白压缩 */
+.page-hero {
+  padding-top: calc(var(--nav-h) + clamp(2rem, 5vh, 3.5rem));
+  padding-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+.page-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.page-hero .eyebrow { margin-bottom: 1rem; }
+.page-hero > p:not(.eyebrow) { margin-top: 1rem; line-height: 1.8; }
+.page-shell { padding-bottom: clamp(3rem, 6vh, 4.5rem); }
+
+/* 文章外壳：顶部留白压缩 */
+.article-shell {
+  padding-top: calc(var(--nav-h) + clamp(1.6rem, 4vh, 3rem));
+  padding-bottom: clamp(3rem, 6vh, 4.5rem);
+}
+.post-header { padding-bottom: 1.5rem; margin-bottom: 1.8rem; }
+.ax-crumb { margin-bottom: 1rem; }
+.post-serial { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: .8rem; }
+.post-title { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.25; }
+.post-meta { margin-top: 1.2rem; }
+.post-context-note { margin-top: 1rem; }
+
+/* 正文：行距与段距收紧，标题层级更易扫读 */
+.post-content { line-height: 1.88; }
+.post-content > * + * { margin-top: 1.3em; }
+.post-content h2 { margin-top: 2em; padding-top: 1rem; }
+.post-content h3 { margin-top: 1.6em; }
+.post-content h4 { margin-top: 1.4em; }
+.post-content li + li { margin-top: .4em; }
+.post-content blockquote { padding: 1.1rem 1.4rem; font-size: 1.02rem; line-height: 1.8; }
+.post-content pre { padding: 1rem 1.2rem; }
+.post-content pre code { font-size: .82rem; line-height: 1.6; }
+.post-content hr { margin: 2.2em 0; }
+/* 内嵌 SVG 图与图注：等比缩放、居中、不加边框 */
+.post-content svg { display: block; max-width: 100%; height: auto; margin: 1.6em auto; }
+.post-content figure { margin: 1.6em 0; }
+.post-content figcaption { margin-top: .6rem; font: 400 .82rem/1.7 var(--f-sans); color: var(--muted); text-align: center; }
+
+.post-end { margin-top: 2.6rem; padding-top: 1.6rem; }
+.post-nav { margin-top: 2.2rem; }
+.related-posts { margin-top: 2.6rem; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
