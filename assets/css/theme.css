@@ -375,12 +375,24 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
 .page-kind-home::before { background: #EDE9DC; }
 #hello .hero-inscription h1 {
   writing-mode: vertical-rl; text-orientation: upright;
-  height: min(58vh, 520px); font-size: clamp(2.4rem, 4.8vw, 4.4rem);
-  letter-spacing: .14em; line-height: 1.5;
+  height: auto; font-size: clamp(2rem, min(4.2vw, 7vh), 3.6rem);
+  letter-spacing: .12em; line-height: 1.5;
 }
+/* 竖排标题会把首屏撑高：纵向间距改用 vh 收紧，保证链接与底栏留在首屏内 */
+#hello .inscription-kicker { margin-bottom: clamp(1.2rem, 3vh, 2.6rem); }
+#hello .inscription-intro { margin-top: clamp(1.2rem, 3vh, 2.2rem); }
+#hello .inscription-links { margin-top: clamp(1.2rem, 3vh, 2rem); }
+/* 首屏必须整屏放得下：收紧上下内边距，并给配图高度加上限，避免它把整行撑高 */
+#hello.story-scene { padding-top: calc(var(--nav-h) + 1.5rem); padding-bottom: 3.5rem; }
+#hello .figure-space { height: min(72vh, 720px); }
 #hello .hero-inscription h1 .inscription-greeting { font-size: .52em; letter-spacing: .5em; margin: 0 0 0 .5em; }
 #hello .hero-inscription h1 .inscription-name { color: #17150F; }
 #hello .inscription-kicker { color: #5C5648; letter-spacing: .32em; }
+/* 配图默认隐藏：粒子就绪前不再闪现原图；仅当粒子数据加载失败时才回退显示 */
+.figure-space img { opacity: 0; transition: opacity .5s var(--ease); }
+.particles-failed .figure-space img { opacity: .9; }
+#particle-field { opacity: 0; transition: opacity .8s var(--ease); }
+.particles-ready #particle-field { opacity: 1; }
 #hello .inscription-intro { font-family: var(--f-body); color: #3A352A; }
 #hello .inscription-links a { border-color: #A79F8C; color: #17150F; }
 #hello .inscription-links a:hover { border-color: var(--accent); color: var(--accent); }
@@ -436,7 +448,7 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
 .command-results span { display: block; font: 500 .56rem var(--f-mono); letter-spacing: .14em; color: var(--faint); margin-top: .3rem; }
 
 /* ---------- 仪器层：适配新配色 ---------- */
-.inst-frame::before { border-color: var(--line); }
+.inst-frame::before { border-color: var(--inst-line); }
 .inst-corner::before, .inst-corner::after { background: var(--accent); }
 .inst-vernier { background: var(--accent); }
 .inst-vernier::after { color: var(--accent); }

@@ -199,10 +199,11 @@
   }
   if(button) button.addEventListener('click',()=>{enabled=!enabled;last=performance.now();button.textContent=enabled?'暂停粒子 Ⅱ':'播放粒子 ▶';button.setAttribute('aria-pressed',String(enabled));});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame)} else if(points.length){last=performance.now();frame=requestAnimationFrame(draw)}});
+  setTimeout(()=>{if(!document.body.classList.contains('particles-ready'))document.body.classList.add('particles-failed')},8000);
   fetch(story.dataset.particleSource).then(r=>{if(!r.ok)throw Error('particle data unavailable');return r.json()}).then(data=>{
     resize();const rect=figures[0].getBoundingClientRect(),heroVisible=rect.bottom>0&&rect.top<h;points=data.forms[0].map((target,i)=>{const v=data.brightness[i]||0,b=Math.pow(Math.max(0,(v-.045)/.955),.8);return{x:heroVisible?(rect.left+target.x*rect.width)/w:.08+.84*random(i+1133),y:heroVisible?(rect.top+target.y*rect.height)/h:.08+.84*random(i+9411),vx:0,vy:0,z:random(i+544),seed:random(i+87),targets:data.forms.map(a=>a[i]),alpha:.045+b*.95,radius:.18+b*1.42,
       orbitR:data.forms[2][i].diskR,orbitPhi:data.forms[2][i].diskPhi,orbitVr:-.008,
       orbitL:data.forms[2][i].diskR/Math.sqrt(data.forms[2][i].diskR-3)*(.965+.025*random(i+29)),
       orbitE:Math.sqrt((1-2/data.forms[2][i].diskR)*(1+(data.forms[2][i].diskR**2/(data.forms[2][i].diskR-3))*(.965+.025*random(i+29))**2/data.forms[2][i].diskR**2)+.008**2)}});document.body.classList.add('particles-ready'); if(!document.hidden)frame=requestAnimationFrame(draw);
-  }).catch(()=>{if(button)button.hidden=true});
+  }).catch(()=>{document.body.classList.add('particles-failed');if(button)button.hidden=true});
 })();

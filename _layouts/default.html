@@ -59,11 +59,11 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/monochrome.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=2">
+  {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
+  {% endfor %}
   <link rel="stylesheet" href="{{ '/assets/css/instrument.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/depth.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
-  {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
-  {% endfor %}
   <noscript><style>.site-loader,.page-transition,.cursor-orbit{display:none!important}html.anim [data-reveal]{opacity:1!important}</style></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%231b1d1b'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='34' font-family='monospace' fill='%23f0f0e9'%3EC/C%3C/text%3E%3C/svg%3E">
 </head>
