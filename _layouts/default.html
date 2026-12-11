@@ -219,6 +219,17 @@
   {% endfor %}
   {% if page.layout == 'resume' %}<script defer src="{{ '/assets/js/resume.js' | relative_url }}"></script>{% endif %}
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  {% if page.mathjax %}
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  {% endif %}
   {% if page.layout == 'home' %}
   <script defer src="{{ '/assets/js/instrument.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/depth.js' | relative_url }}"></script>
