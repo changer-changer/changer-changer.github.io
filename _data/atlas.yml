@@ -248,6 +248,8 @@ research:
         - {slug: VAE}
         - {slug: cross-attantion}
         - {slug: preln-vs-postln-deep-dive}
+        - {slug: residual-connection-rmsnorm}
+        - {slug: information-theory-entropy-cross-entropy}
         - {slug: Agent}
         - {slug: post-029}
         - {slug: post-031}
