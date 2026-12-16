@@ -1,0 +1,8 @@
+---
+layout: journal
+---
+<article><small><a href="/{{ page.kind }}/">{{ page.kind | upcase }}</a> &nbsp; / &nbsp; {{ page.date | date: "%Y.%m.%d" }}{% assign published = page.date | date: "%F" %}{% assign edited = page.revised | date: "%F" %}{% if page.revised and edited != published %} &nbsp; 修订于 {{ page.revised | date: "%Y.%m.%d" }}{% endif %}</small>
+<h1>{{ page.title | escape }}</h1>{{ content }}
+{% if page.project %}<p><a href="/resume/cases/{{ page.project }}/">相关项目 · {{ site.data.career.cases[page.project].title }} ↗</a></p>{% endif %}
+{% assign nextpost = site.posts | where: "slug",page.readnext | first %}{% if nextpost %}<aside>接着读　<a href="{{ nextpost.url }}">{{ nextpost.title }} →</a></aside>{% endif %}
+</article>

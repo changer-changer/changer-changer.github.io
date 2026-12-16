@@ -1,0 +1,5 @@
+<div class="works">{% for pair in site.data.career.cases %}
+{% assign id = pair[0] %}{% assign project = pair[1] %}
+{% if include.all or site.data.career.featured contains id %}
+<a href="/resume/cases/{{ id }}/">{% if project.cover %}<img loading="lazy" alt="" src="/assets/images/resume/cases/{{ project.cover }}.webp">{% else %}<div class="plate">{{ id | replace: '-', ' ' }}</div>{% endif %}<h3>{{ project.title }} ↗</h3><p>{{ project.result }}</p></a>
+{% endif %}{% endfor %}</div>

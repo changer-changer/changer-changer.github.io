@@ -74,7 +74,7 @@ worldview:
         - {slug: post-055, q: "演化认知：事件而不是事物"}
         - {slug: post-058, q: "认知能定性，不能生成行动"}
         - {slug: post-057, q: "成功来自工匠式技能，而不是全局认知"}
-        - {slug: working-memory-is-the-bottleneck, q: "人的工作记忆太小了"}
+        - {slug: working-memory-is-the-bottleneck, q: "记住以后，什么时候该想起来"}
         - {slug: effort-is-a-habit, q: "努力不是一种能力"}
         - {slug: intelligence-and-hardwork-are-leashes, q: "聪明和努力是拴狗链"}
         - {slug: world-model-operation-model, q: "理解对象是什么，和它在任务里能做什么"}
@@ -120,7 +120,7 @@ worldview:
         - {slug: post-064, q: "杠杆、系统优化与行动创造信息"}
         - {slug: concrete-plans-are-wrong, q: "具体的规划一定是错的"}
         - {slug: long-term-plan-is-not-all-in, q: "长线规划不等于 all in"}
-        - {slug: what-to-do-beats-how, q: "做什么，比怎么做重要"}
+        - {slug: what-to-do-beats-how, q: "谁能留住技术进步带来的收益"}
         - {slug: comparing-ability-is-involution, q: "只比能力，本身就是内卷"}
         - {slug: better-definition, q: "你没法做到“更好”，因为你不知道什么是“更好”"}
         - {slug: feedback-from-reality, q: "反馈要从现实拿，不能从脑子里拿"}
@@ -191,10 +191,10 @@ worldview:
         - "整个科学和生产的体系，一直把人的智力当作必经的中转站。这依赖三件事：智力只来自人、人接收信息的通道很窄、人的思考有固定的长处和短处。"
         - "现在三件事都被打破了。以人为中转的体系可能要重搭。我还没想清楚搭成什么样。"
       posts:
-        - {slug: human-intelligence-as-bottleneck, q: "人的智力是必经的一环"}
+        - {slug: human-intelligence-as-bottleneck, q: "哪些实验值得先停下来想"}
         - {slug: theory-ai-human-symbiosis, q: "人和 AI 如何形成互补"}
         - {slug: ai-intelligence-allocation, q: "AI 时代的智力分配"}
-        - {slug: working-with-ai-saves-human-context, q: "和 AI 协作，省的是人的上下文"}
+        - {slug: working-with-ai-saves-human-context, q: "怎样才算把工作真正交出去"}
         - {slug: three-judgments-about-this-era, q: "我对这个时代的三个判断"}
 
 cross:
@@ -265,7 +265,7 @@ notes:
       en: "ESSAYS & VIEWS"
       title: 随笔与观点
       d: "一篇只说一件事的短文。"
-      slugs: [when-a-plan-becomes-an-obsession, ai-learning, compute-encapsulation, reflection, competition-gives-information, science-speaks-for-groups, bounded-mind-how-to-think-right, knowhow-of-careers, two-layers-of-impact]
+      slugs: [who-earns-the-choice, when-a-plan-becomes-an-obsession, ai-learning, compute-encapsulation, reflection, competition-gives-information, science-speaks-for-groups, bounded-mind-how-to-think-right, knowhow-of-careers, two-layers-of-impact]
     - id: diaries
       en: "DIARY & RETROSPECT"
       title: 日记与阶段复盘

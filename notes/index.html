@@ -1,0 +1,11 @@
+---
+layout: journal
+title: 随笔
+---
+<h1>随笔 <i>Notes</i></h1>
+{% include entries.html kind="notes" count=9999 %}
+{% for group in site.data.atlas.notes.sections %}
+<section id="{{ group.id }}" style="margin-top:60px"><h2>{{ group.title }} <i>{{ group.en | downcase }}</i></h2>
+{% for slug in group.slugs %}{% assign item = site.posts | where: "slug",slug | first %}{% if item and item.kind == nil %}
+<p><a href="{{ item.url }}">{{ item.title | escape }} ↗</a></p>
+{% endif %}{% endfor %}</section>{% endfor %}

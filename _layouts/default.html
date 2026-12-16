@@ -93,10 +93,10 @@
       </a>
       <div class="nav-links">
         <a data-i="00" {% if page.url == "/" %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">首页</a>
-        <a data-i="01" {% if page.url contains "/worldview/" or page.url contains "/theory/" %}aria-current="page"{% endif %} href="{{ '/worldview/' | relative_url }}">世界观</a>
+        <a data-i="01" {% if page.url contains "/essays/" or page.url contains "/theory/" %}aria-current="page"{% endif %} href="{{ '/essays/' | relative_url }}">文章</a>
         <a data-i="02" {% if page.url contains "/research/" %}aria-current="page"{% endif %} href="{{ '/research/' | relative_url }}">研究</a>
         <a data-i="03" {% if page.url contains "/notes/" %}aria-current="page"{% endif %} href="{{ '/notes/' | relative_url }}">随笔</a>
-        <a data-i="04" {% if page.url contains "/sparks/" %}aria-current="page"{% endif %} href="{{ '/sparks/' | relative_url }}">火花</a>
+        <a data-i="04" {% if page.url contains "/projects/" %}aria-current="page"{% endif %} href="{{ '/projects/' | relative_url }}">项目</a>
         <a data-i="05" {% if page.url contains "/archive/" or page.url contains "/categories/" or page.url contains "/tags/" %}aria-current="page"{% endif %} href="{{ '/archive/' | relative_url }}">归档</a>
         <a data-i="06" {% if page.url contains "/about/" %}aria-current="page"{% endif %} href="{{ '/about/' | relative_url }}">关于</a>
         <a data-i="07" {% if page.url contains "/resume/" %}aria-current="page"{% endif %} href="{{ '/resume/' | relative_url }}">履历</a>
@@ -117,10 +117,10 @@
     <div class="mobile-menu-index">INDEX / 00—07</div>
     <nav aria-label="移动端导航">
       <a href="{{ '/' | relative_url }}"><span>00</span>首页</a>
-      <a href="{{ '/worldview/' | relative_url }}"><span>01</span>世界观</a>
+      <a href="{{ '/essays/' | relative_url }}"><span>01</span>文章</a>
       <a href="{{ '/research/' | relative_url }}"><span>02</span>研究</a>
       <a href="{{ '/notes/' | relative_url }}"><span>03</span>随笔</a>
-      <a href="{{ '/sparks/' | relative_url }}"><span>04</span>火花</a>
+      <a href="{{ '/projects/' | relative_url }}"><span>04</span>项目</a>
       <a href="{{ '/archive/' | relative_url }}"><span>05</span>归档</a>
       <a href="{{ '/about/' | relative_url }}"><span>06</span>关于</a>
       <a href="{{ '/resume/' | relative_url }}"><span>07</span>履历</a>
@@ -212,9 +212,6 @@
       });
     })();
   </script>
-  <script defer src="{{ '/assets/vendor/gsap.min.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/vendor/ScrollTrigger.min.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/vendor/lenis.min.js' | relative_url }}"></script>
   {% for js in page.extra_js %}<script defer src="{{ js | relative_url }}"></script>
   {% endfor %}
   {% if page.layout == 'resume' %}<script defer src="{{ '/assets/js/resume.js' | relative_url }}"></script>{% endif %}

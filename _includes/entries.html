@@ -1,0 +1,4 @@
+{% assign posts = site.posts | where: "kind",include.kind | sort: "priority" | reverse %}
+{% for entry in posts limit:include.count %}
+<a class="entry" href="{{ entry.url }}"><time>{{ entry.revised | default: entry.date | date: "%Y.%m.%d" }}</time><div><h3>{{ entry.title | escape }}</h3><p>{{ entry.description | escape }}</p></div><b>↗</b></a>
+{% endfor %}

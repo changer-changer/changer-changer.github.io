@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · 崔之行</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title | escape }}"><meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<link rel="stylesheet" href="/assets/css/journal.css">
+</head><body>
+<header class="bar"><a class="brand" href="/">崔之行 <i>Zhixing Cui</i></a>
+<nav>{% assign menu = "essays|文章,notes|随笔,projects|项目,resume|履历,search|搜索" | split: "," %}{% for pair in menu %}{% assign item = pair | split: "|" %}<a {% if page.url contains item[0] or page.kind == item[0] %}aria-current="page"{% endif %} href="/{{ item[0] }}/">{{ item[1] }}</a>{% endfor %}</nav></header>
+<main>{{ content }}</main>
+<footer><nav><a href="/archive/">全部文章</a><a href="/worldview/">世界观</a><a href="/research/">研究</a><a href="/sparks/">火花</a><a href="/about/">关于</a><a href="/studio/">粒子画廊 ↗</a></nav><a href="{{ site.data.career.identity.github }}">GitHub ↗</a></footer>
+</body></html>
