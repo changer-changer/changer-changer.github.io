@@ -1,7 +1,15 @@
 ---
-layout: journal
-title: 项目
+layout: default
+title: "项目"
 ---
-<h1>项目 <i>Projects</i></h1>
-{% include works.html all=true %}
-<p><a href="/resume/#experience">查看经历时间线 →</a></p>
+<div class="atlas">
+<section class="ax-hero"><p class="eyebrow">Projects</p><h1 class="ax-title">项目</h1><p class="ax-lead">机器人、AI 工具与工程实践。</p>
+<div class="ax-utils"><a href="/worldview/">世界观 ↗</a><a href="/sparks/">火花 ↗</a><a href="/archive/">全部文章 ↗</a><a href="/resume/">作品与履历 ↗</a></div></section>
+<section class="ax-layer ax-group">
+<ol class="ax-list">
+{% for pair in site.data.career.cases %}
+<li><a href="/resume/cases/{{ pair[0] }}/"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="ax-item-t">{{ pair[1].title | escape }}</span><span aria-hidden="true">↗</span></a></li>
+{% endfor %}
+</ol>
+</section>
+</div>

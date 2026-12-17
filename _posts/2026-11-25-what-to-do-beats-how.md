@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "看对了趋势，为什么还会选错生意？"
 description: "一种能力越来越便宜，可能恰好意味着卖这种能力越来越难。"
 kind: notes

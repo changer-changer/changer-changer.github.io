@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "一条路要走多远，才看得见下一步？"
 description: "保研的流程可以写满一页。靠开源找到合作者，我当时只画了一个箭头。"
 kind: essays

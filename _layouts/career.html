@@ -21,7 +21,7 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="preload" href="{{ '/assets/fonts/noto-serif-sc-900.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/career.css' | relative_url }}?v=13">
-<style>@media print{.career-bar,.career-works,video,.timeline-detail,#works,.return-link,button{display:none!important}body{background:white}section,header{padding:10px 0!important;margin:0!important}li{break-inside:avoid}} @media screen{.cvprint{border:none;background:none;color:inherit;text-decoration:underline;cursor:pointer}}</style></head>
+</head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="career-bar">
@@ -30,11 +30,11 @@
       {% if work %}
         <a href="{{ '/resume/' | relative_url }}">返回履历</a>
       {% else %}
-        <a href="/essays/">文章</a>
+        <a href="#works">作品</a>
         <a href="#experience">时间线</a>
         <a href="#awards">奖项</a>
       {% endif %}
-      <a href="/projects/">项目</a>
+      <a href="{{ career.identity.github }}">GitHub</a>
     </nav>
   </header>
 
@@ -116,7 +116,7 @@
         <p class="career-education">{{ career.identity.school }} <span>{{ career.identity.degree }}</span>{% if career.identity.age %} <span>{{ career.identity.age }}</span>{% endif %}</p>
         <p class="career-intro-copy">{{ career.identity.intro }}{% if career.current %}<a href="#now">{{ career.identity.current_intro }}</a>。{% endif %}</p>
         <div class="career-contacts">
-          <a href="mailto:{{ career.identity.email }}">{{ career.identity.email }}</a> <a href="{{ career.identity.github }}">GitHub ↗</a> <button class="cvprint" onclick="window.print()">打印 / 存为 PDF</button>
+          <a href="mailto:{{ career.identity.email }}">{{ career.identity.email }}</a>
           <button type="button" data-print-resume>打印履历</button>
         </div>
       </header>
@@ -226,7 +226,7 @@
       </section>
 
       <section class="career-section career-awards" id="awards" aria-labelledby="awards-title">
-        <h2 id="awards-title">竞赛与奖项</h2>
+        <h2 id="awards-title">一些不太重要的小奖项</h2>
         <details>
           <summary>展开查看奖项和证书</summary>
           <ul>
@@ -251,7 +251,7 @@
   {% endif %}
   <footer class="career-foot">
     <a href="{{ '/' | relative_url }}">崔之行的博客</a>
-    <a href="mailto:{{ career.identity.email }}">{{ career.identity.email }}</a> <a href="{{ career.identity.github }}">GitHub ↗</a>
+    <a href="mailto:{{ career.identity.email }}">{{ career.identity.email }}</a>
   </footer>
   <dialog class="career-lightbox" id="resume-lightbox" aria-label="图片预览">
     <button type="button" data-lightbox-close aria-label="关闭图片预览">关闭</button>

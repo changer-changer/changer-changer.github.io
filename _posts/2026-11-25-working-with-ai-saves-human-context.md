@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "AI 干活的时候，我为什么还这么忙？"
 description: "同样省下一小时，整块还给我和分二十次还给我，用处差得很远。"
 kind: essays

@@ -1,14 +1,29 @@
 ---
-layout: journal
-title: 思考与作品
-description: 崔之行，写关于技术、选择和人的文章，做机器人和 AI 工具。
+layout: default
+title: "崔之行 · 思考与创造"
+description: "Start small, learn fast, and build toward something bigger."
+extra_css:
+  - assets/css/home-start.css
 ---
-<section class="hero">
-<div><small>BEIJING &nbsp; / &nbsp; 北京邮电大学</small>
-<h1>崔之行<i>Zhixing Cui</i></h1>
-<p>我做过能感知触觉的机器人，也在研究怎么把工作交给 AI。这里写我在做这些事时，改变过的看法。</p>
-<nav><a href="/resume/">查看履历 ↗</a><a href="mailto:{{ site.data.career.identity.email }}">联系我 ↗</a></nav></div>
-<a class="art" href="/studio/" aria-label="进入粒子画廊"><img alt="" src="/assets/images/orbit.svg"></a></section>
-<section><h2>文章 <i>Essays</i><a href="/essays/">更多长文 →</a></h2>{% include entries.html kind="essays" count=3 %}</section>
-<section><h2>项目 <i>Projects</i><a href="/projects/">全部项目 →</a></h2>{% include works.html %}</section>
-<section><h2>随笔 <i>Notes</i><a href="/notes/">更多随笔 →</a></h2>{% include entries.html kind="notes" count=3 %}</section>
+<section class="journal" id="writing"><div class="journal-head"><div><p class="story-index">ZHIXING CUI / 个人博客</p><h2>你好，我是崔之行<span>。</span></h2></div><a href="{{ '/archive/' | relative_url }}">全部文章 ↗</a></div>
+<div class="start-here">
+  {% assign key = "who-earns-the-choice" %}{% assign lead = site.posts | where_exp: "p", "p.slug == key" | first %}
+  {% assign key = "working-memory-is-the-bottleneck" %}{% assign s1 = site.posts | where_exp: "p", "p.slug == key" | first %}
+  {% assign key = "human-intelligence-as-bottleneck" %}{% assign s2 = site.posts | where_exp: "p", "p.slug == key" | first %}
+  {% assign key = "how-paths-are-discovered" %}{% assign s3 = site.posts | where_exp: "p", "p.slug == key" | first %}
+  {% if lead %}
+  <a class="start-lead" href="{{ lead.url | relative_url }}">
+    <small>Start here / 从这里读起</small>
+    <strong>{{ lead.title }}</strong>
+    <span>{{ lead.description | default: lead.excerpt | strip_html | truncate: 90 }}</span>
+  </a>
+  {% endif %}
+  <div class="start-side">
+    {% if s1 %}<a href="{{ s1.url | relative_url }}"><small>随笔 · 个人助手</small>{{ s1.title }}<span>↗</span></a>{% endif %}
+    {% if s3 %}<a href="{{ s3.url | relative_url }}"><small>文章 · 选择</small>{{ s3.title }}<span>↗</span></a>{% endif %}
+    {% if s2 %}<a href="{{ s2.url | relative_url }}"><small>文章 · 研究</small>{{ s2.title }}<span>↗</span></a>{% endif %}
+  </div>
+</div>
+  <h2 class="story-index" style="max-width:1240px;margin:3rem auto 1rem">最近更新 / RECENT WRITING</h2><div class="journal-list">{% for post in site.posts limit:6 %}<a class="journal-row" href="{{ post.url | relative_url }}"><span class="journal-date">{{ post.date | date: '%Y.%m.%d' }}</span><span class="journal-title">{{ post.title | escape }}</span><span class="journal-cat">{% assign where = "" %}{% for l in site.data.atlas.worldview.layers %}{% for it in l.posts %}{% if it.slug == post.slug %}{% assign where = "世界观" %}{% endif %}{% endfor %}{% endfor %}{% for g in site.data.atlas.research.groups %}{% for it in g.posts %}{% if it.slug == post.slug %}{% assign where = "研究" %}{% endif %}{% endfor %}{% endfor %}{% for s in site.data.atlas.notes.sections %}{% for sl in s.slugs %}{% if sl == post.slug %}{% assign where = "随笔" %}{% endif %}{% endfor %}{% endfor %}{{ where }}</span><span class="journal-arrow">↗</span></a>{% endfor %}</div>
+  <div class="journal-explore"><a href="{{ '/worldview/' | relative_url }}"><small>01 / WORLDVIEW</small><strong>世界观</strong><span>一层搭一层，看我如何理解世界 ↗</span></a><a href="{{ '/research/' | relative_url }}"><small>02 / RESEARCH</small><strong>研究</strong><span>正在走的主线与做研究的想问题方式 ↗</span></a><a href="{{ '/sparks/' | relative_url }}"><small>03 / SPARKS</small><strong>火花</strong><span>收集那些转瞬即逝的念头 ↗</span></a><a href="{{ '/notes/' | relative_url }}"><small>04 / NOTES</small><strong>随笔</strong><span>随笔与日常记录 ↗</span></a><a href="{{ '/about/' | relative_url }}"><small>05 / ABOUT</small><strong>关于我</strong><span>这个博客为什么存在 ↗</span></a><a href="{{ '/resume/' | relative_url }}"><small>06 / WORK</small><strong>做过的事</strong><span>项目、研究与作品 ↗</span></a></div>
+</section>

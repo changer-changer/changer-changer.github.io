@@ -32,6 +32,8 @@ layout: default
     <div class="post-content">
       {% assign normalized_content = content | replace: '<h1', '<h2 class="content-heading"' | replace: '</h1>', '</h2>' %}
       {{ normalized_content }}
+      {% if page.project %}<p><a href="/resume/cases/{{ page.project }}/">相关项目 · {{ site.data.career.cases[page.project].title | escape }} ↗</a></p>{% endif %}
+      {% if page.readnext %}{% assign nextpost = site.posts | where: "slug", page.readnext | first %}{% if nextpost %}<p>接着读　<a href="{{ nextpost.url }}">{{ nextpost.title | escape }} →</a></p>{% endif %}{% endif %}
     </div>
 
     <footer class="post-end">

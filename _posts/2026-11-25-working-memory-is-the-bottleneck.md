@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "一个能记住所有事的助手，什么时候才有用？"
 description: "我需要想起一条旧判断的时候，往往已经忘了自己说过它。"
 kind: notes

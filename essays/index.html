@@ -1,7 +1,16 @@
 ---
-layout: journal
-title: 文章
+layout: default
+title: "文章"
 ---
-<h1>文章 <i>Essays</i></h1>
-{% include entries.html kind="essays" count=9999 %}
-<p><a href="/archive/">按时间查看全部旧文 →</a></p>
+<div class="atlas">
+<section class="ax-hero"><p class="eyebrow">Essays</p><h1 class="ax-title">文章</h1><p class="ax-lead">关于技术、选择和人的长文。</p>
+<div class="ax-utils"><a href="/worldview/">世界观 ↗</a><a href="/sparks/">火花 ↗</a><a href="/archive/">全部文章 ↗</a><a href="/resume/">作品与履历 ↗</a></div></section>
+<section class="ax-layer ax-group">
+<ol class="ax-list">
+{% assign selected = site.posts | where: "kind", "essays" | sort: "priority" | reverse %}
+{% for p in selected %}
+<li><a href="{{ p.url | relative_url }}"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y.%m.%d" }}</time><span class="ax-item-t">{{ p.title | escape }}</span></a></li>
+{% endfor %}
+</ol>
+</section>
+</div>

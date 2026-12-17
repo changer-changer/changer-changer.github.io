@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "当选择变得便宜，谁会得到你的信任？"
 description: "一个了解你的助手，和一个从不认识你的品牌，谁更有资格替你做决定？"
 kind: essays

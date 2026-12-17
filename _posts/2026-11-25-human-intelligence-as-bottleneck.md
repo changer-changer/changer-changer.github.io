@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "当 AI 跑实验比我读论文还快"
 description: "如果实验结果无论好坏，我都打算做同一件事，这个实验究竟替我回答了什么？"
 kind: essays

@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "一次尝试，什么时候值得占用主线？"
 description: "试一试也有成本。它可能挤掉的，正是让尝试产生结果的那段时间。"
 kind: notes

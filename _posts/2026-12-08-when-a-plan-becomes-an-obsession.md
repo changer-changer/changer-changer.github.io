@@ -1,5 +1,5 @@
 ---
-layout: letter
+layout: post
 title: "一个计划怎样变得永远正确"
 description: "如果所有的坏消息都只会让你更努力，计划就失去了被纠正的机会。"
 kind: notes
