@@ -5,7 +5,7 @@ description: "Start small, learn fast, and build toward something bigger."
 extra_css:
   - assets/css/home-start.css
 ---
-<section class="journal" id="writing"><div class="journal-head"><div><p class="story-index">ZHIXING CUI / 个人博客</p></div><a href="{{ '/archive/' | relative_url }}">全部文章 ↗</a></div>
+<section class="journal" id="writing"><div class="journal-head"><div><p class="story-index">ZHIXING CUI / 个人博客</p><p lang="en" style="font-family:Georgia,serif;font-size:clamp(.98rem,1.08vw,1.1rem);line-height:2;letter-spacing:.06em;color:var(--muted);margin:1rem 0 0">Start small, learn fast, and build toward something bigger.</p></div><a href="{{ '/archive/' | relative_url }}">全部文章 ↗</a></div>
 <div class="start-here">
   {% assign key = "who-earns-the-choice" %}{% assign lead = site.posts | where_exp: "p", "p.slug == key" | first %}
   {% assign key = "working-memory-is-the-bottleneck" %}{% assign s1 = site.posts | where_exp: "p", "p.slug == key" | first %}
